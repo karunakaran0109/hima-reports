@@ -1,4 +1,4 @@
-"""Check self-consistency of illustrative report trees; this is not a schema or renderer test."""
+"""Check self-consistency of the report-tree fixtures; this is not a schema or renderer test."""
 
 from __future__ import annotations
 
@@ -59,4 +59,4 @@ if __name__ == "__main__":
     for sample in samples:
         validate(sample)
         print(f"OK {sample.name}")
-    print(f"Validated {len(samples)} illustrative report trees; runtime compatibility is not established.")
+    print(f"Validated {len(samples)} report trees structurally; use go test for runtime checks.")

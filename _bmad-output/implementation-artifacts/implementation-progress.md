@@ -1,5 +1,8 @@
 # Implementation progress — 2026-10-21
 
+> **Later decision:** The user selected the original samples as the executable [report-tree contract](../../.specs/REPORT-TREE.md). The offline PDF implementation now accepts them directly. The text below records the earlier state.
+
+
 The request to implement the epics has started. The current code is a tested offline development slice, not a deployed or production-ready reporting engine. This status distinguishes code evidence from pending product and integration gates.
 
 | Story area | Implemented now | Remaining for story completion |

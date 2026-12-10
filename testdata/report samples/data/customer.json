@@ -1,0 +1,16 @@
+{
+  "parameters": {
+    "customerId": "TEST-001"
+  },
+  "data": {
+    "customer": {
+      "customerId": "TEST-001",
+      "firstName": "CONTACT-001",
+      "lastName": "Example",
+      "email": "contact1@example.com",
+      "phone": "555-0100",
+      "city": "Toronto",
+      "country": "Canada"
+    }
+  }
+}

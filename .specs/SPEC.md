@@ -241,44 +241,18 @@ but already accepted jobs retain their resolved version.
 
 ## 7. Template model
 
-```json
-{
-  "schemaVersion": "1.0",
-  "templateKey": "standard-invoice",
-  "name": "Standard Invoice",
-  "page": {
-    "size": "A4",
-    "orientation": "portrait",
-    "margin": {
-      "top": "15mm",
-      "right": "12mm",
-      "bottom": "15mm",
-      "left": "12mm"
-    }
-  },
-  "locale": {
-    "default": "en-US",
-    "timezone": "UTC"
-  },
-  "parameters": [],
-  "dataSources": [],
-  "styles": {},
-  "bands": {},
-  "exports": {}
-}
-```
+The authoring and API form representation is the [report-tree contract](REPORT-TREE.md).
+A report uses `type: "report"`, `mode: "report"`, named models, fields,
+input variables, and a root `template` tree. Section band roles are declared at
+`template.children[].props.region`. Paper dimensions and margins are read from
+`template.props.reportPaper`. The [original sample forms](../testdata/report%20samples/)
+are the reference examples.
 
-Validation occurs in phases:
-
-1. JSON syntax and maximum-size validation.
-2. Versioned JSON Schema validation.
-3. Reference and identifier validation.
-4. Expression parsing and policy validation.
-5. Style resolution and inheritance-cycle detection.
-6. Data-source dependency and target-path validation.
-7. Layout constraint validation.
-8. Format-specific validation.
-9. Security-policy validation.
+The compiler normalizes the external tree into internal bands and nodes for layout.
+Internal planning terms such as document header/footer and detail are not a second
+authoring format. Source acquisition, publication and export settings belong to
+the future job/report definition, not to a caller-supplied flat `bands` object.
+Only the offline subset in the report-tree contract is currently executable.
 
 ### 7.1 Parameters
 

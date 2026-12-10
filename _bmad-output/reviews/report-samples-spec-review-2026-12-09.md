@@ -1,5 +1,8 @@
 # Report samples versus current specification — 2026-12-09
 
+> **Later decision:** The user selected the original samples as the executable [report-tree contract](../../.specs/REPORT-TREE.md). The offline PDF implementation now accepts them directly. The text below records the earlier state.
+
+
 **Finding:** The spec covers the report *capabilities* shown by the nine JSON examples, but it does **not** yet define the JSON contract needed to load and render those examples. They should be treated as illustrative report-tree fixtures. The current Go compiler rejects them, which is preferable to silently dropping sections. This review does not approve the proposed keys or amend the spec, PRD or architecture.
 
 ## Coverage by example

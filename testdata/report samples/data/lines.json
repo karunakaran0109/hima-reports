@@ -1,0 +1,14 @@
+{
+  "data": {
+    "line": [
+      {
+        "description": "First item",
+        "lineTotal": "0.10"
+      },
+      {
+        "description": "Second item",
+        "lineTotal": 0.2
+      }
+    ]
+  }
+}
