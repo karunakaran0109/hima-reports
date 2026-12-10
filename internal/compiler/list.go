@@ -79,7 +79,8 @@ func CompileList(r io.Reader) (ListPlan, error) {
 	if err := json.Unmarshal(b, &f); err != nil {
 		return ListPlan{}, fmt.Errorf("layout JSON: %w", err)
 	}
-	if f.Name == "" || f.Version == "" || f.Mode != "list" || len(f.Models) != 1 || !f.Models[0].Primary || len(f.Fields) > 0 {
+	// Current form fixtures use report mode; only the flex/list subset below is accepted.
+	if f.Name == "" || f.Version == "" || (f.Mode != "list" && f.Mode != "report") || len(f.Models) != 1 || !f.Models[0].Primary || len(f.Fields) > 0 {
 		return ListPlan{}, errors.New("unsupported list layout identity or models")
 	}
 	m := f.Models[0]

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0",
+  "templateKey": "sales-order-confirmation",
+  "name": "Sales Order Confirmation",
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "margin": {
+      "top": "36pt",
+      "right": "36pt",
+      "bottom": "36pt",
+      "left": "36pt"
+    }
+  },
+  "bands": {
+    "documentHeader": [
+      {
+        "text": "Order: ",
+        "field": "order.number"
+      },
+      {
+        "text": "Order date: ",
+        "field": "order.date"
+      },
+      {
+        "text": "Customer: ",
+        "field": "order.customer"
+      },
+      {
+        "text": "Ship to: ",
+        "field": "order.shipTo"
+      },
+      {
+        "text": "Contact: ",
+        "field": "order.contact"
+      }
+    ],
+    "pageHeader": "HIMA  /  SALES OPERATIONS",
+    "detail": {
+      "collection": "lines",
+      "columns": [
+        {
+          "field": "line",
+          "label": "Line",
+          "width": "43pt",
+          "format": "text"
+        },
+        {
+          "field": "sku",
+          "label": "Item",
+          "width": "103pt",
+          "format": "text"
+        },
+        {
+          "field": "description",
+          "label": "Description",
+          "width": "217pt",
+          "format": "text"
+        },
+        {
+          "field": "quantity",
+          "label": "Qty",
+          "width": "48pt",
+          "format": "text"
+        },
+        {
+          "field": "amount",
+          "label": "Amount (USD)",
+          "width": "112pt",
+          "format": "decimal2"
+        }
+      ]
+    },
+    "groupHeader": {
+      "field": "warehouse",
+      "label": "Warehouse:",
+      "repeatOnPage": true
+    },
+    "groupFooter": {
+      "label": "Warehouse subtotal",
+      "sum": "amount"
+    },
+    "pageFooter": {
+      "text": "HIMA Reports | Order confirmation",
+      "pageNumber": true
+    },
+    "documentFooter": {
+      "label": "Order total (USD):",
+      "sum": "amount"
+    }
+  }
+}

@@ -11,8 +11,8 @@ import (
 )
 
 func main() {
-	layout := flag.String("layout", "", "path to a local form fixture")
-	data := flag.String("data", "", "path to a local query response fixture")
+	layout := flag.String("layout", "", "path to a local form or band template fixture")
+	data := flag.String("data", "", "path to a local report data or query response fixture")
 	format := flag.String("format", "csv", "csv, xlsx or pdf")
 	out := flag.String("out", "", "development output directory")
 	flag.Parse()

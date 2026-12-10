@@ -61,6 +61,10 @@ func PDF(t Table) ([]byte, error) {
 		line++
 	}
 	finish()
+	return writePDF(pages, "Helvetica")
+}
+
+func writePDF(pages []string, font string) ([]byte, error) {
 	// Object numbers: 1 catalog, 2 pages, 3 font, then page/content pairs.
 	count := 3 + 2*len(pages)
 	objs := make([]string, count+1)
@@ -74,7 +78,7 @@ func PDF(t Table) ([]byte, error) {
 		objs[streamID] = fmt.Sprintf("<< /Length %d >>\nstream\n%sendstream", len(p), p)
 	}
 	objs[2] = fmt.Sprintf("<< /Type /Pages /Count %d /Kids [%s] >>", len(pages), strings.Join(refs, " "))
-	objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
+	objs[3] = fmt.Sprintf("<< /Type /Font /Subtype /Type1 /BaseFont /%s >>", font)
 	var b bytes.Buffer
 	b.WriteString("%PDF-1.4\n")
 	offsets := make([]int, count+1)

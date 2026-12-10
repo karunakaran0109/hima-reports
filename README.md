@@ -14,4 +14,12 @@ CGO_ENABLED=0 GOCACHE=/private/tmp/hima-go-cache go run ./cmd/report-worker \
 
 Use `-format pdf` or `-format xlsx` for the other fixture outputs. The worker prints the absolute output path. `cmd/report-api` exposes development health and capability endpoints on loopback only; it does not accept real report requests. The `upstream` adapter implements exact `GET /forms/{name}` and `POST /api/{name}/query` paths with configured `x-account` and redirects disabled, but is not wired to a public ingress while destination, identity, tenant binding and completeness decisions remain open.
 
-This slice does **not** complete the production queue, authorization, template publication, multi-source orchestration, Sales Order bands/totals, rich PDF, output retention, cancellation, preview, branding, retries or idempotency. It does not make completeness guarantees from the supplied response schema. See G1–G6 in the architecture and the story dependencies before enabling real integrations. The installed Go compiler reports 1.22.0, so `go.mod` targets that available toolchain; the later proposed pin needs verification before production bootstrap.
+
+## Offline banded PDF milestone
+
+The same worker can render a [Sales Order Confirmation](testdata/sales-order-confirmation/README.md)
+from local template and data JSON. The fixtures cover one-page and multipage output with
+document, page, and group bands, repeated column headings, exact decimal totals, and page numbering.
+The banded profile is PDF-only and does not enable live APIs or a queue.
+
+This slice does **not** complete the production queue, authorization, template publication, multi-source orchestration, live Sales Order generation, rich PDF, output retention, cancellation, preview, branding, retries or idempotency. It does not make completeness guarantees from the supplied response schema. See G1–G6 in the architecture and the story dependencies before enabling real integrations. The installed Go compiler reports 1.22.0, so `go.mod` targets that available toolchain; the later proposed pin needs verification before production bootstrap.

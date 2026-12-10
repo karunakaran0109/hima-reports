@@ -1,0 +1,29 @@
+{
+  "data": {
+    "order": {
+      "number": "SO-1042",
+      "date": "2026-12-09",
+      "customer": "Sample Retail Company",
+      "shipTo": "42 Market Street, Springfield",
+      "contact": "purchasing@example.com"
+    },
+    "lines": [
+      {
+        "line": 1,
+        "sku": "DEMO-001",
+        "description": "Seal kit",
+        "quantity": 1,
+        "amount": "0.1",
+        "warehouse": "Central"
+      },
+      {
+        "line": 2,
+        "sku": "DEMO-002",
+        "description": "Packing insert",
+        "quantity": 1,
+        "amount": "0.2",
+        "warehouse": "Central"
+      }
+    ]
+  }
+}
