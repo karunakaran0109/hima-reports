@@ -1,0 +1,16 @@
+# macOS metadata
+.DS_Store
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Go build and test output
+/bin/
+*.test
+*.prof
+coverage.out
+
+# Ignore bmad build files
+/_bmad/

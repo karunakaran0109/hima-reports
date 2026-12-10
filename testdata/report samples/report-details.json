@@ -1,0 +1,162 @@
+{
+  "type": "report",
+  "name": "sample-report-details",
+  "title": "Customer detail",
+  "description": "A customer record arranged with a section, a grid, and a flex row.",
+  "version": "1.0.0",
+  "mode": "report",
+  "models": [
+    {
+      "alias": "customer",
+      "modelName": "customers",
+      "primaryModel": true
+    }
+  ],
+  "fields": {
+    "customerId": {
+      "type": "text",
+      "label": "Customer ID",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "customerId",
+        "writable": false
+      }
+    },
+    "firstName": {
+      "type": "text",
+      "label": "First name",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "firstName",
+        "writable": false
+      }
+    },
+    "lastName": {
+      "type": "text",
+      "label": "Last name",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "lastName",
+        "writable": false
+      }
+    },
+    "email": {
+      "type": "email",
+      "label": "Email",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "email",
+        "writable": false
+      }
+    },
+    "phone": {
+      "type": "text",
+      "label": "Phone",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "phone",
+        "writable": false
+      }
+    },
+    "city": {
+      "type": "text",
+      "label": "City",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "city",
+        "writable": false
+      }
+    }
+  },
+  "inputVariables": [
+    {
+      "name": "customerId",
+      "dataType": "string",
+      "required": true,
+      "modelAlias": "customer",
+      "property": "customerId"
+    }
+  ],
+  "template": {
+    "tag": "flex",
+    "id": "root",
+    "props": {
+      "direction": "column",
+      "reportPaper": {
+        "size": "a4",
+        "width": 210,
+        "height": 297,
+        "margins": {
+          "top": 15,
+          "right": 15,
+          "bottom": 15,
+          "left": 15
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "section",
+        "id": "identity",
+        "props": {
+          "title": "Identity"
+        },
+        "children": [
+          {
+            "tag": "grid",
+            "id": "identityGrid",
+            "props": {
+              "columns": 2,
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "tag": "slot",
+                "field": "customerId"
+              },
+              {
+                "tag": "slot",
+                "field": "city"
+              },
+              {
+                "tag": "slot",
+                "field": "firstName"
+              },
+              {
+                "tag": "slot",
+                "field": "lastName"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "contact",
+        "props": {
+          "title": "Contact"
+        },
+        "children": [
+          {
+            "tag": "flex",
+            "id": "contactRow",
+            "props": {
+              "direction": "row",
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "tag": "slot",
+                "field": "email"
+              },
+              {
+                "tag": "slot",
+                "field": "phone"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

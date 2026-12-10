@@ -1,0 +1,136 @@
+{
+  "type": "report",
+  "name": "sample-sales-order-confirmation",
+  "title": "Sales order confirmation",
+  "description": "Proposed PDF layout: order header, repeated line-table header, detail lines and a report total.",
+  "version": "1.0.0",
+  "mode": "report",
+  "models": [
+    {
+      "alias": "order",
+      "modelName": "sales-orders",
+      "primaryModel": true
+    },
+    {
+      "alias": "line",
+      "modelName": "sales-order-lines",
+      "primaryModel": false
+    }
+  ],
+  "fields": {
+    "customerName": {
+      "type": "text",
+      "label": "Customer",
+      "binding": { "modelAlias": "order", "property": "customerName", "writable": false }
+    },
+    "customerAddress": {
+      "type": "text",
+      "label": "Address",
+      "binding": { "modelAlias": "order", "property": "customerAddress", "writable": false }
+    },
+    "customerContact": {
+      "type": "text",
+      "label": "Contact",
+      "binding": { "modelAlias": "order", "property": "customerContact", "writable": false }
+    },
+    "orderDate": {
+      "type": "date",
+      "label": "Order date",
+      "binding": { "modelAlias": "order", "property": "orderDate", "writable": false }
+    },
+    "item": {
+      "type": "text",
+      "label": "Item",
+      "binding": { "modelAlias": "line", "property": "item", "writable": false }
+    },
+    "quantity": {
+      "type": "decimal",
+      "label": "Qty",
+      "binding": { "modelAlias": "line", "property": "quantity", "writable": false }
+    },
+    "lineTotal": {
+      "type": "decimal",
+      "label": "Amount",
+      "binding": { "modelAlias": "line", "property": "lineTotal", "writable": false }
+    },
+    "orderTotal": {
+      "type": "decimal",
+      "label": "Order total",
+      "aggregate": {
+        "operation": "sum",
+        "modelAlias": "line",
+        "property": "lineTotal",
+        "scope": "report"
+      }
+    }
+  },
+  "inputVariables": [
+    {
+      "name": "orderId",
+      "dataType": "string",
+      "required": true,
+      "modelAlias": "order",
+      "property": "orderId"
+    }
+  ],
+  "template": {
+    "tag": "flex",
+    "id": "root",
+    "props": {
+      "direction": "column",
+      "reportPaper": {
+        "size": "a4",
+        "width": 210,
+        "height": 297,
+        "margins": { "top": 15, "right": 15, "bottom": 15, "left": 15 }
+      }
+    },
+    "children": [
+      {
+        "tag": "section",
+        "id": "orderHeader",
+        "props": { "title": "Order information", "region": "reportHeader", "reportPlacement": "inline" },
+        "children": [
+          { "tag": "slot", "field": "customerName" },
+          { "tag": "slot", "field": "customerAddress" },
+          { "tag": "slot", "field": "customerContact" },
+          { "tag": "slot", "field": "orderDate" }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "orderLines",
+        "props": { "title": "Order lines", "region": "detail", "reportCollection": "line" },
+        "children": [
+          {
+            "tag": "list",
+            "id": "orderLineTable",
+            "props": {
+              "dataSource": { "type": "model", "name": "sales-order-lines" },
+              "defaultDisplayMode": "table",
+              "reportRepeatColumnHeader": true,
+              "columns": [
+                { "key": "item", "label": "Item", "visible": true },
+                { "key": "quantity", "label": "Qty", "visible": true },
+                { "key": "lineTotal", "label": "Amount", "visible": true }
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "orderSummary",
+        "props": { "title": "Total", "region": "summary" },
+        "children": [ { "tag": "slot", "field": "orderTotal" } ]
+      },
+      {
+        "tag": "section",
+        "id": "pageFooter",
+        "props": { "title": "Sales order confirmation", "region": "pageFooter" },
+        "children": []
+      }
+    ]
+  }
+}

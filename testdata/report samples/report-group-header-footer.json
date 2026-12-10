@@ -1,0 +1,108 @@
+{
+  "type": "report",
+  "name": "sample-report-group-header-footer",
+  "title": "Customer report by city",
+  "description": "Group band authoring sample. Group repetition and footer pairing require a report-tree contract.",
+  "version": "1.0.0",
+  "mode": "report",
+  "models": [
+    {
+      "alias": "customer",
+      "modelName": "customers",
+      "primaryModel": true
+    }
+  ],
+  "fields": {
+    "city": {
+      "type": "text",
+      "label": "City",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "city",
+        "writable": false
+      }
+    },
+    "name": {
+      "type": "text",
+      "label": "First name",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "firstName",
+        "writable": false
+      }
+    },
+    "email": {
+      "type": "email",
+      "label": "Email",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "email",
+        "writable": false
+      }
+    }
+  },
+  "inputVariables": [],
+  "template": {
+    "tag": "flex",
+    "id": "root",
+    "props": {
+      "direction": "column",
+      "reportPaper": {
+        "size": "a4",
+        "width": 210,
+        "height": 297,
+        "margins": {
+          "top": 15,
+          "right": 15,
+          "bottom": 15,
+          "left": 15
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "section",
+        "id": "cityHeader",
+        "props": {
+          "title": "City",
+          "region": "groupHeader",
+          "reportGroupKeys": [
+            "customer:city"
+          ]
+        },
+        "children": [
+          {
+            "tag": "slot",
+            "field": "city"
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "detail",
+        "props": {
+          "title": "Customer"
+        },
+        "children": [
+          {
+            "tag": "slot",
+            "field": "name"
+          },
+          {
+            "tag": "slot",
+            "field": "email"
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "cityFooter",
+        "props": {
+          "title": "End of city group",
+          "region": "groupFooter"
+        },
+        "children": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "type": "report",
+  "name": "sample-report-combined",
+  "title": "Customer briefing",
+  "description": "A standalone cover, repeated page bands, city group markers, a grid detail, an explicit break, and an inline report footer.",
+  "version": "1.0.0",
+  "mode": "report",
+  "models": [
+    {
+      "alias": "customer",
+      "modelName": "customers",
+      "primaryModel": true
+    }
+  ],
+  "fields": {
+    "city": {
+      "type": "text",
+      "label": "City",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "city",
+        "writable": false
+      }
+    },
+    "name": {
+      "type": "text",
+      "label": "First name",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "firstName",
+        "writable": false
+      }
+    },
+    "email": {
+      "type": "email",
+      "label": "Email",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "email",
+        "writable": false
+      }
+    },
+    "phone": {
+      "type": "text",
+      "label": "Phone",
+      "binding": {
+        "modelAlias": "customer",
+        "property": "phone",
+        "writable": false
+      }
+    },
+    "note": {
+      "type": "label",
+      "label": "Review contact details before distribution."
+    }
+  },
+  "inputVariables": [],
+  "template": {
+    "tag": "flex",
+    "id": "root",
+    "props": {
+      "direction": "column",
+      "reportPaper": {
+        "size": "letter",
+        "width": 215.9,
+        "height": 279.4,
+        "margins": {
+          "top": 18,
+          "right": 16,
+          "bottom": 18,
+          "left": 16
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "section",
+        "id": "cover",
+        "props": {
+          "title": "Customer briefing",
+          "region": "reportHeader",
+          "reportPlacement": "separate"
+        },
+        "children": []
+      },
+      {
+        "tag": "section",
+        "id": "pageHeader",
+        "props": {
+          "title": "Customer briefing",
+          "region": "pageHeader"
+        },
+        "children": []
+      },
+      {
+        "tag": "section",
+        "id": "cityHeader",
+        "props": {
+          "title": "City",
+          "region": "groupHeader",
+          "reportGroupKeys": [
+            "customer:city"
+          ]
+        },
+        "children": [
+          {
+            "tag": "slot",
+            "field": "city"
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "detail",
+        "props": {
+          "title": "Customer details"
+        },
+        "children": [
+          {
+            "tag": "grid",
+            "id": "detailsGrid",
+            "props": {
+              "columns": 2,
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "tag": "slot",
+                "field": "name"
+              },
+              {
+                "tag": "slot",
+                "field": "email"
+              }
+            ]
+          },
+          {
+            "tag": "flex",
+            "id": "contact",
+            "props": {
+              "direction": "row",
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "tag": "slot",
+                "field": "phone"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "cityFooter",
+        "props": {
+          "title": "End of city group",
+          "region": "groupFooter"
+        },
+        "children": []
+      },
+      {
+        "tag": "section",
+        "id": "notes",
+        "props": {
+          "title": "Notes",
+          "reportBreakBefore": true
+        },
+        "children": [
+          {
+            "tag": "slot",
+            "field": "note"
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "pageFooter",
+        "props": {
+          "title": "Internal use",
+          "region": "pageFooter"
+        },
+        "children": []
+      },
+      {
+        "tag": "section",
+        "id": "closing",
+        "props": {
+          "title": "End of briefing",
+          "region": "reportFooter",
+          "reportPlacement": "inline"
+        },
+        "children": []
+      }
+    ]
+  }
+}

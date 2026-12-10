@@ -1,0 +1,85 @@
+{
+  "type": "report",
+  "name": "sample-report-page-header-footer",
+  "title": "Page header and footer",
+  "description": "Two body pages separated by an explicit break.",
+  "version": "1.0.0",
+  "mode": "report",
+  "models": [],
+  "fields": {
+    "first": {
+      "type": "label",
+      "label": "Content on the first body page"
+    },
+    "second": {
+      "type": "label",
+      "label": "Content on the second body page"
+    }
+  },
+  "inputVariables": [],
+  "template": {
+    "tag": "flex",
+    "id": "root",
+    "props": {
+      "direction": "column",
+      "reportPaper": {
+        "size": "a4",
+        "width": 210,
+        "height": 297,
+        "margins": {
+          "top": 15,
+          "right": 15,
+          "bottom": 15,
+          "left": 15
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "section",
+        "id": "pageHeader",
+        "props": {
+          "title": "Operations briefing",
+          "region": "pageHeader"
+        },
+        "children": []
+      },
+      {
+        "tag": "section",
+        "id": "pageOne",
+        "props": {
+          "title": "Overview"
+        },
+        "children": [
+          {
+            "tag": "slot",
+            "field": "first"
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "pageTwo",
+        "props": {
+          "title": "Follow-up",
+          "reportBreakBefore": true
+        },
+        "children": [
+          {
+            "tag": "slot",
+            "field": "second"
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "pageFooter",
+        "props": {
+          "title": "Internal use",
+          "region": "pageFooter"
+        },
+        "children": []
+      }
+    ]
+  }
+}

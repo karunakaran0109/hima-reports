@@ -1,0 +1,115 @@
+{
+  "type": "report",
+  "name": "sample-report-list",
+  "title": "Warehouse checklist",
+  "description": "A static list built with a grid of labels.",
+  "version": "1.0.0",
+  "mode": "report",
+  "models": [],
+  "fields": {
+    "area": {
+      "type": "label",
+      "label": "Area"
+    },
+    "check": {
+      "type": "label",
+      "label": "Check"
+    },
+    "receiving": {
+      "type": "label",
+      "label": "Receiving"
+    },
+    "count": {
+      "type": "label",
+      "label": "Match delivered quantities to the order"
+    },
+    "storage": {
+      "type": "label",
+      "label": "Storage"
+    },
+    "labels": {
+      "type": "label",
+      "label": "Validate shelf and bin labels"
+    },
+    "dispatch": {
+      "type": "label",
+      "label": "Dispatch"
+    },
+    "orders": {
+      "type": "label",
+      "label": "Review open shipments"
+    }
+  },
+  "inputVariables": [],
+  "template": {
+    "tag": "flex",
+    "id": "root",
+    "props": {
+      "direction": "column",
+      "reportPaper": {
+        "size": "a4",
+        "width": 210,
+        "height": 297,
+        "margins": {
+          "top": 15,
+          "right": 15,
+          "bottom": 15,
+          "left": 15
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "section",
+        "id": "checklist",
+        "props": {
+          "title": "Warehouse checklist"
+        },
+        "children": [
+          {
+            "tag": "grid",
+            "id": "checklistGrid",
+            "props": {
+              "columns": 2,
+              "gap": "8px"
+            },
+            "children": [
+              {
+                "tag": "slot",
+                "field": "area"
+              },
+              {
+                "tag": "slot",
+                "field": "check"
+              },
+              {
+                "tag": "slot",
+                "field": "receiving"
+              },
+              {
+                "tag": "slot",
+                "field": "count"
+              },
+              {
+                "tag": "slot",
+                "field": "storage"
+              },
+              {
+                "tag": "slot",
+                "field": "labels"
+              },
+              {
+                "tag": "slot",
+                "field": "dispatch"
+              },
+              {
+                "tag": "slot",
+                "field": "orders"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

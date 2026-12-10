@@ -1,0 +1,100 @@
+{
+  "type": "report",
+  "name": "sample-report-summary",
+  "title": "Order line summary",
+  "description": "Proposed detail and report-summary sections. Aggregate binding and empty-data behavior require a versioned contract.",
+  "version": "1.0.0",
+  "mode": "report",
+  "models": [
+    {
+      "alias": "line",
+      "modelName": "order-lines",
+      "primaryModel": true
+    }
+  ],
+  "fields": {
+    "description": {
+      "type": "text",
+      "label": "Item",
+      "binding": {
+        "modelAlias": "line",
+        "property": "description",
+        "writable": false
+      }
+    },
+    "lineTotal": {
+      "type": "decimal",
+      "label": "Line total",
+      "binding": {
+        "modelAlias": "line",
+        "property": "lineTotal",
+        "writable": false
+      }
+    },
+    "grandTotal": {
+      "type": "decimal",
+      "label": "Total",
+      "aggregate": {
+        "operation": "sum",
+        "modelAlias": "line",
+        "property": "lineTotal",
+        "scope": "report"
+      }
+    }
+  },
+  "inputVariables": [],
+  "template": {
+    "tag": "flex",
+    "id": "root",
+    "props": {
+      "direction": "column",
+      "reportPaper": {
+        "size": "a4",
+        "width": 210,
+        "height": 297,
+        "margins": {
+          "top": 15,
+          "right": 15,
+          "bottom": 15,
+          "left": 15
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "section",
+        "id": "lineDetail",
+        "props": {
+          "title": "Order lines",
+          "region": "detail",
+          "reportCollection": "line"
+        },
+        "children": [
+          {
+            "tag": "grid",
+            "id": "lineGrid",
+            "props": {
+              "columns": 2,
+              "gap": "8px"
+            },
+            "children": [
+              { "tag": "slot", "field": "description" },
+              { "tag": "slot", "field": "lineTotal" }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "reportSummary",
+        "props": {
+          "title": "Grand total",
+          "region": "summary"
+        },
+        "children": [
+          { "tag": "slot", "field": "grandTotal" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "type": "report",
+  "name": "sample-report-nested-groups",
+  "title": "Customers by country and city",
+  "description": "Proposed nested group-header and group-footer behavior with a summary after all groups.",
+  "version": "1.0.0",
+  "mode": "report",
+  "models": [
+    { "alias": "customer", "modelName": "customers", "primaryModel": true }
+  ],
+  "fields": {
+    "country": {
+      "type": "text", "label": "Country",
+      "binding": { "modelAlias": "customer", "property": "country", "writable": false }
+    },
+    "city": {
+      "type": "text", "label": "City",
+      "binding": { "modelAlias": "customer", "property": "city", "writable": false }
+    },
+    "name": {
+      "type": "text", "label": "Name",
+      "binding": { "modelAlias": "customer", "property": "firstName", "writable": false }
+    },
+    "customerCount": {
+      "type": "integer", "label": "Customers",
+      "aggregate": { "operation": "count", "modelAlias": "customer", "scope": "report" }
+    }
+  },
+  "inputVariables": [],
+  "template": {
+    "tag": "flex",
+    "id": "root",
+    "props": {
+      "direction": "column",
+      "reportPaper": {
+        "size": "a4", "width": 210, "height": 297,
+        "margins": { "top": 15, "right": 15, "bottom": 15, "left": 15 }
+      }
+    },
+    "children": [
+      {
+        "tag": "section", "id": "countryHeader",
+        "props": { "title": "Country", "region": "groupHeader", "reportGroupKeys": ["customer:country"], "reportRepeatOnPage": true },
+        "children": [ { "tag": "slot", "field": "country" } ]
+      },
+      {
+        "tag": "section", "id": "cityHeader",
+        "props": { "title": "City", "region": "groupHeader", "reportGroupKeys": ["customer:country", "customer:city"] },
+        "children": [ { "tag": "slot", "field": "city" } ]
+      },
+      {
+        "tag": "section", "id": "customerDetail",
+        "props": { "title": "Customer", "region": "detail", "reportCollection": "customer" },
+        "children": [ { "tag": "slot", "field": "name" } ]
+      },
+      {
+        "tag": "section", "id": "cityFooter",
+        "props": { "region": "groupFooter", "reportGroupKeys": ["customer:country", "customer:city"], "title": "End of city" },
+        "children": []
+      },
+      {
+        "tag": "section", "id": "countryFooter",
+        "props": { "region": "groupFooter", "reportGroupKeys": ["customer:country"], "title": "End of country" },
+        "children": []
+      },
+      {
+        "tag": "section", "id": "reportSummary",
+        "props": { "region": "summary", "title": "Total customers" },
+        "children": [ { "tag": "slot", "field": "customerCount" } ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a75 Tenant isolation; \u00a713 Data sources",
+    "trigger_condition": "A tenant-scoped endpoint points to a shared unauthenticated upstream API whose paths or query parameters can select another tenant\u2019s records.",
+    "guard_snippet": "Each registered endpoint must bind to an administratively enforced upstream tenant boundary. Tenant-selecting path/query values must derive from trusted configuration and cannot be overridden by parameters or expressions.",
+    "potential_consequence": "Tenant-scoped registry lookups succeed while reports retrieve another tenant\u2019s business data."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a716 Public API outline; \u00a719 Security",
+    "trigger_condition": "Trusted tenant context identifies the tenant but supplies no caller permissions for administrative endpoint registration, template publication, cancellation, or document download.",
+    "guard_snippet": "Specify trusted caller identity and permission claims, administrative versus execution permissions, and enforcement for every API operation.",
+    "potential_consequence": "Any caller within a tenant can change approved destinations, publish templates, or access other users\u2019 reports without an explicit authorization policy."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a77.1 Parameters; \u00a712 Expressions",
+    "trigger_condition": "Invoice calculations use decimal parameters and JSON numeric values without defined precision, scale, rounding, or division semantics.",
+    "guard_snippet": "Define exact decimal representation across parsing, expressions, aggregation, formatting, and exports; specify rounding mode, rounding stage, overflow, and divide-by-zero behavior.",
+    "potential_consequence": "Totals differ across renderers or accumulate rounding errors in financial documents."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a713.1 Dependency execution",
+    "trigger_condition": "Concurrent sources write identical or overlapping context targets, such as data.invoice and data.invoice.lines.",
+    "guard_snippet": "Reject duplicate and ancestor/descendant mapping targets unless an explicit, deterministic merge rule and execution ordering are declared.",
+    "potential_consequence": "Concurrent writes overwrite results or produce nondeterministic report data."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a713 Data sources",
+    "trigger_condition": "An upstream collection spans multiple REST pages, but the template and orchestration contracts specify no pagination mechanism.",
+    "guard_snippet": "Either explicitly limit MVP sources to single-response datasets and detect incompleteness, or define pagination tokens, termination, ordering, aggregate limits, and retry behavior.",
+    "potential_consequence": "Reports silently omit records while still showing successful completion and apparently valid totals."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a73.1 Must have; \u00a78 Band and layout model; \u00a714 Pagination and rendering",
+    "trigger_condition": "A template groups data without specified group keys, sorting requirements, nesting rules, aggregate scopes, or empty-group behavior.",
+    "guard_snippet": "Define group declarations, stable ordering, nested-group support, aggregate evaluation scope, and header/footer behavior across page boundaries.",
+    "potential_consequence": "Different implementations produce inconsistent grouping and subtotals from the same template and data."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a76 Template lifecycle; \u00a711 Fonts and styling",
+    "trigger_condition": "A published version references an asset or tenant default that changes after publication.",
+    "guard_snippet": "Pin or snapshot all render-affecting dependencies, including asset contents, resolved tenant styles, fonts, locale configuration, and reusable fragments, with hashes recorded for execution.",
+    "potential_consequence": "Immutable template versions generate different documents despite unchanged template JSON and source data."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a715 Job processing",
+    "trigger_condition": "Completed outputs reach retention expiry even though completed is also declared terminal.",
+    "guard_snippet": "Define execution completion separately from output availability, or explicitly permit completed -> expired and specify its API, download, and idempotency behavior.",
+    "potential_consequence": "Implementations disagree about legal state transitions and whether expired jobs can return or regenerate results."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a715 Job processing; \u00a721 Observability and reliability",
+    "trigger_condition": "Cancellation arrives during upload, or races with the transition to completed.",
+    "guard_snippet": "Specify which states accept cancellation, the atomic winner between cancellation and completion, cleanup of uploaded artifacts, and responses to late cancellation.",
+    "potential_consequence": "A cancelled job leaves a downloadable output, leaks storage, or reports inconsistent terminal outcomes."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a715 Job processing",
+    "trigger_condition": "A synchronous render exceeds its thresholds after data acquisition or the client disconnects during processing.",
+    "guard_snippet": "Require a persisted execution identity and define threshold-exceeded behavior, timeout responses, disconnect handling, and whether work continues asynchronously under the same identity.",
+    "potential_consequence": "Clients cannot discover completed work and retries create duplicate executions or orphaned outputs."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a714 Pagination and rendering",
+    "trigger_condition": "A template contains multiple detail collections, nested tables, or mixed headers and data, but XLSX conversion has only broad band-mapping guidance.",
+    "guard_snippet": "Define explicit worksheet projections, column schemas, collection selection, type preservation, unsupported-element handling, and multi-table behavior.",
+    "potential_consequence": "Valid templates produce ambiguous spreadsheets or lose business data through renderer-specific choices."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a719 Security; \u00a720 Suggested initial limits",
+    "trigger_condition": "A small valid input expands into a large parsed JSON tree, repeated layout structure, or decoded image set before byte, row, or output limits are reached.",
+    "guard_snippet": "Set a mandatory per-job memory budget, bounded intermediate node counts and aggregate decoded-image limits, with enforcement throughout acquisition, evaluation, layout, and rendering.",
+    "potential_consequence": "One report exhausts a worker and interrupts unrelated tenants\u2019 jobs despite satisfying listed input and output limits."
+  },
+  {
+    "lens": "adversarial",
+    "location": "SPEC.md \u00a712 Expressions; \u00a713 Data sources",
+    "trigger_condition": "Required source fields are missing, null, mistyped, or selected as an unexpected collection/object shape.",
+    "guard_snippet": "Define source result contracts and missing/null/type-error semantics for selectors, field access, arithmetic, conditional visibility, and totals; fail required-data violations explicitly.",
+    "potential_consequence": "An upstream schema change produces blank or incorrect documents that are nevertheless marked successful."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:232-233",
+    "trigger_condition": "A parameter is omitted, explicitly null, unknown, or outside its numeric range.",
+    "guard_snippet": "Define required/default/nullability rules, unknown-parameter handling, and numeric bounds for each parameter.",
+    "potential_consequence": "Equivalent requests validate differently or reach rendering with unusable values."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:337-343",
+    "trigger_condition": "Financial totals require decimal arithmetic, rounding, empty aggregates, or division by zero.",
+    "guard_snippet": "Specify decimal precision, rounding mode, empty-aggregate results, null propagation, and arithmetic error behavior.",
+    "potential_consequence": "Invoices contain inconsistent monetary totals across templates or formats."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:181-187",
+    "trigger_condition": "A published template's referenced asset or reusable fragment changes or disappears.",
+    "guard_snippet": "Pin immutable dependency versions at publication and retain them while published versions reference them.",
+    "potential_consequence": "An unchanged published template produces changed output or stops rendering."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:254-255,390-393",
+    "trigger_condition": "Concurrent sources write the same target or overlapping parent and child targets.",
+    "guard_snippet": "Reject overlapping source targets or require an explicit deterministic merge policy.",
+    "potential_consequence": "Source completion order changes report data or causes concurrent context mutation."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:375-386",
+    "trigger_condition": "A same-host redirect changes port, scheme, path, or HTTP method.",
+    "guard_snippet": "Revalidate origin, destination address, method, and path policy on every redirect; cap redirect count.",
+    "potential_consequence": "A registered query endpoint redirects into an otherwise forbidden service or route."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:375-386",
+    "trigger_condition": "An upstream returns paginated JSON containing only the first portion of report data.",
+    "guard_snippet": "Declare source pagination unsupported or define bounded continuation, termination, and cumulative limits.",
+    "potential_consequence": "Reports silently omit later rows and calculate incomplete totals."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:390-393",
+    "trigger_condition": "A source fails after sibling sources succeed while downstream dependencies remain blocked.",
+    "guard_snippet": "Define fail-fast versus optional-source semantics, sibling cancellation, downstream skipping, and final job outcome.",
+    "potential_consequence": "Jobs hang or render partially populated documents without a defined contract."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:423-429",
+    "trigger_condition": "Repeated headers consume available page height or pagination constraints cannot jointly be satisfied.",
+    "guard_snippet": "Require positive body space and pagination progress; define constraint precedence and explicit failure.",
+    "potential_consequence": "Pagination repeatedly creates empty pages or produces inconsistent row placement."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:436-444",
+    "trigger_condition": "The selected collection is empty, null, missing, or not a collection.",
+    "guard_snippet": "Specify empty-output behavior separately from missing-data and type errors for every export.",
+    "potential_consequence": "Clients receive inconsistent blank files, headers, or failures for the same report."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:436-439,582-583",
+    "trigger_condition": "Configured report limits permit workbook content exceeding worksheet, column, or cell capacity.",
+    "guard_snippet": "Enforce format-specific hard limits and define sheet splitting versus explicit rejection.",
+    "potential_consequence": "XLSX output truncates data or fails despite satisfying configured report limits."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:448-450",
+    "trigger_condition": "A synchronous report exceeds routing thresholds only after fetching or rendering begins.",
+    "guard_snippet": "Define threshold-crossing behavior: explicit failure or durable asynchronous continuation with a returned job identifier.",
+    "potential_consequence": "Requests time out ambiguously and clients retry expensive work."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:455-463",
+    "trigger_condition": "A completed output reaches its expiry time.",
+    "guard_snippet": "Allow completed -> expired explicitly; distinguish execution terminality from output availability.",
+    "potential_consequence": "Guarded transitions reject expiry because completed is also declared terminal."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:455-470",
+    "trigger_condition": "Cancellation arrives during upload, or a worker dies after accepting cancellation.",
+    "guard_snippet": "Define uploading cancellation outcomes and reconcile stale cancel_requested jobs into a terminal state.",
+    "potential_consequence": "Cancellation remains pending indefinitely or completed output appears after cancellation acknowledgement."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:469-470,599-601",
+    "trigger_condition": "A worker dies during upload or after object upload but before database completion.",
+    "guard_snippet": "Reconcile stale uploading jobs; recover verified objects or delete orphaned and partial uploads.",
+    "potential_consequence": "Jobs remain uploading indefinitely and untracked objects escape retention cleanup."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:465-467",
+    "trigger_condition": "An idempotency key is reused after output expiry or execution metadata deletion.",
+    "guard_snippet": "Specify key retention, expired-result responses, and when reuse permits a new execution.",
+    "potential_consequence": "Retries permanently return unavailable output or unexpectedly generate a second report."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:599-601,637",
+    "trigger_condition": "Output retention expires while physical cleanup is delayed.",
+    "guard_snippet": "Enforce expiry on every download authorization independently of object deletion and cleanup progress.",
+    "potential_consequence": "Expired reports remain downloadable beyond tenant retention."
+  },
+  {
+    "lens": "edge-case-hunter",
+    "location": "SPEC.md:556",
+    "trigger_condition": "A declared XLSX formula references external resources or incorporates untrusted source strings.",
+    "guard_snippet": "Define an allowed formula grammar and prohibit external references and untrusted formula interpolation.",
+    "potential_consequence": "Opening generated workbooks can trigger unintended external access or formula execution."
+  },
+  {
+    "lens": "structure",
+    "Pass": "structure",
+    "Original Text": "\u00a724 Review items \u2014 209 words",
+    "Revised Text": "MOVE immediately after \u00a73 Scope. Group the existing items under product boundaries, infrastructure, rendering dependencies, and operational policies.",
+    "Changes": "The decisions required before implementation planning appear after extensive implementation detail. Moving them forward makes the draft\u2019s unresolved status actionable. Word impact: 0."
+  },
+  {
+    "lens": "structure",
+    "Pass": "structure",
+    "Original Text": "\u00a723 Acceptance criteria \u2014 210 words",
+    "Revised Text": "MOVE after the relocated review items and before \u00a74 Architecture.",
+    "Changes": "Readers should encounter the definition of success before the proposed implementation. Keep the qualification that performance targets require validation. Word impact: 0."
+  },
+  {
+    "lens": "structure",
+    "Pass": "structure",
+    "Original Text": "\u00a716 Public API outline \u2014 101 words; especially \u201cClient authentication is outside the MVP\u2026\u201d",
+    "Revised Text": "MOVE the client-authentication paragraph into \u00a75 Tenant isolation, alongside the trusted tenant-context requirement.",
+    "Changes": "A foundational deployment boundary is buried beneath an endpoint table. Consolidating it with tenant-context rules makes the requirement easier to find and interpret. Word impact: 0."
+  },
+  {
+    "lens": "structure",
+    "Pass": "structure",
+    "Original Text": "\u00a73.2 Should have \u2014 63 words; related details in \u00a7\u00a74.1, 13.2, 15, and 21",
+    "Revised Text": "QUESTION: Should detailed descriptions explicitly retain their \u00a73 priority labels or link to the corresponding scope entry?",
+    "Changes": "Cancellation, idempotency, retries, and distributed tracing appear as optional scope items but later read as unconditional responsibilities. Carry the existing priority into the detailed sections without changing the underlying decisions. Word impact: undetermined until wording is chosen."
+  },
+  {
+    "lens": "structure",
+    "Pass": "structure",
+    "Original Text": "\u00a7\u00a77\u201314 \u2014 template model, layout, elements, HTML, fonts, expressions, sources, and rendering; 1,321 words including subsections",
+    "Revised Text": "MOVE under a shared \u201cTemplate and rendering contract\u201d parent heading, retaining the current content and relative sequence.",
+    "Changes": "Eight peer sections fragment one conceptual area. A shared parent gives human readers a navigable hierarchy without removing detail. Word impact: approximately +5 heading words; body unchanged."
+  },
+  {
+    "lens": "structure",
+    "Pass": "structure",
+    "Original Text": "\u00a74 Architecture and subsections \u2014 200 words; JSON examples in \u00a7\u00a77, 7.2, and 13",
+    "Revised Text": "PRESERVE the architecture diagram and concrete JSON examples.",
+    "Changes": "These provide useful scaffolding between the product requirements and detailed implementation rules. They are not redundant summaries and should survive any shortening pass. Word impact: 0."
+  }
+]

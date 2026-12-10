@@ -1,0 +1,37 @@
+{
+  "name": "customers-list",
+  "version": "1.0.0",
+  "title": "Customers",
+  "description": "List of customer accounts and contacts.",
+  "mode": "report",
+  "models": [{ "alias": "customers", "ref": { "type": "model", "name": "customers", "version": "1.0.0" }, "primary": true }],
+  "fields": {},
+  "template": {
+    "tag": "flex",
+    "id": "customersListForm",
+    "props": { "direction": "column", "gap": "md" },
+    "children": [
+      {
+        "tag": "list",
+        "id": "customersList",
+        "props": {
+          "title": "Customers",
+          "description": "List of customer accounts and contacts.",
+          "dataSource": { "type": "model", "name": "customers", "version": "1.0.0" },
+          "primaryKey": "customerId",
+          "displayModes": ["table", "compactList"],
+          "defaultDisplayMode": "table",
+          "search": { "enabled": true, "placeholder": "Search customers", "fields": ["customerId", "firstName", "lastName", "email", "city"] },
+          "columns": [
+            { "key": "firstName", "label": "First Name", "sortable": true, "visible": true },
+            { "key": "lastName", "label": "Last Name", "sortable": true, "visible": true },
+            { "key": "email", "label": "Email", "sortable": true, "visible": true },
+            { "key": "customerType", "label": "Type", "sortable": true, "visible": true },
+            { "key": "status", "label": "Status", "sortable": true, "visible": true, "variant": "status" },
+            { "key": "city", "label": "City", "sortable": true, "visible": false }
+          ]
+        }
+      }
+    ]
+  }
+}

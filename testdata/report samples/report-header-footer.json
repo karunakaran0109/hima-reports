@@ -1,0 +1,87 @@
+{
+  "type": "report",
+  "name": "sample-report-header-footer",
+  "title": "Report header and footer",
+  "description": "Standalone opening and closing pages.",
+  "version": "1.0.0",
+  "mode": "report",
+  "models": [],
+  "fields": {
+    "intro": {
+      "type": "label",
+      "label": "Prepared for the operations team"
+    },
+    "body": {
+      "type": "label",
+      "label": "The report body begins after the cover."
+    },
+    "end": {
+      "type": "label",
+      "label": "End of report"
+    }
+  },
+  "inputVariables": [],
+  "template": {
+    "tag": "flex",
+    "id": "root",
+    "props": {
+      "direction": "column",
+      "reportPaper": {
+        "size": "a4",
+        "width": 210,
+        "height": 297,
+        "margins": {
+          "top": 15,
+          "right": 15,
+          "bottom": 15,
+          "left": 15
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "section",
+        "id": "cover",
+        "props": {
+          "title": "Operations report",
+          "region": "reportHeader",
+          "reportPlacement": "separate"
+        },
+        "children": [
+          {
+            "tag": "slot",
+            "field": "intro"
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "detail",
+        "props": {
+          "title": "Report body"
+        },
+        "children": [
+          {
+            "tag": "slot",
+            "field": "body"
+          }
+        ]
+      },
+      {
+        "tag": "section",
+        "id": "closing",
+        "props": {
+          "title": "Closing page",
+          "region": "reportFooter",
+          "reportPlacement": "separate"
+        },
+        "children": [
+          {
+            "tag": "slot",
+            "field": "end"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,887 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "My API",
+    "version": "v1"
+  },
+  "paths": {
+    "/forms": {
+      "get": {
+        "tags": [
+          "Forms"
+        ],
+        "summary": "List available forms",
+        "description": "Returns the set of form definitions available for the current account.",
+        "operationId": "ListForms",
+        "parameters": [
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/forms/{name}": {
+      "get": {
+        "tags": [
+          "Forms"
+        ],
+        "summary": "Retrieve a form definition",
+        "description": "Returns the stored form definition payload (JSON or text).",
+        "operationId": "GetForm",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Forms"
+        ],
+        "summary": "Create or overwrite a form",
+        "description": "Stores a form definition payload.",
+        "operationId": "CreateForm",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "description": "Form definition payload with `name` and either `content` or `json`.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Forms"
+        ],
+        "summary": "Update an existing form",
+        "description": "Replaces the stored form definition with the supplied payload.",
+        "operationId": "UpdateForm",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "description": "Form definition payload or wrapper containing `json`.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Forms"
+        ],
+        "summary": "Delete a form",
+        "description": "Removes the specified form definition.",
+        "operationId": "DeleteForm",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/forms/{name}/copy": {
+      "post": {
+        "tags": [
+          "Forms"
+        ],
+        "summary": "Copy an existing form",
+        "description": "Creates a new form by copying the definition from the source name.",
+        "operationId": "CopyForm",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Name for the new form.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/{name}": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Fetch data for a model",
+        "description": "Returns records for the specified model. Use the `props` query parameter to limit selected fields.",
+        "operationId": "LoadModelData",
+        "parameters": [
+          {
+            "name": "props",
+            "in": "query",
+            "description": "Comma-separated list of property names to include."
+          },
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Insert one or more model records",
+        "description": "Accepts the generic UpdateData payload used across the platform to insert model records.",
+        "operationId": "CreateModelRecords",
+        "parameters": [
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          },
+          {
+            "name": "templateForm",
+            "in": "query",
+            "description": "Set to `true` to execute the request using the template form data service."
+          }
+        ],
+        "requestBody": {
+          "description": "Send UpdateData by default or TemplateFormDataMutationRequest when `templateForm=true`.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateData"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TemplateFormDataMutationRequest"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Update existing model records",
+        "description": "Accepts the generic UpdateData payload used across the platform to update model records.",
+        "operationId": "UpdateModelRecords",
+        "parameters": [
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          },
+          {
+            "name": "templateForm",
+            "in": "query",
+            "description": "Set to `true` to execute the request using the template form data service."
+          }
+        ],
+        "requestBody": {
+          "description": "Send UpdateData by default or TemplateFormDataMutationRequest when `templateForm=true`.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateData"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TemplateFormDataMutationRequest"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Delete model records",
+        "description": "Accepts the generic UpdateData payload used across the platform to delete model records.",
+        "operationId": "DeleteModelRecords",
+        "parameters": [
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          },
+          {
+            "name": "templateForm",
+            "in": "query",
+            "description": "Set to `true` to execute the request using the template form data service."
+          }
+        ],
+        "requestBody": {
+          "description": "Send UpdateData by default or TemplateFormDataMutationRequest when `templateForm=true`.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateData"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TemplateFormDataMutationRequest"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/{name}/query": {
+      "post": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Execute an advanced query for a model",
+        "description": "Allows complex filtering, ordering, and projection via a JSON payload.",
+        "operationId": "QueryModelData",
+        "parameters": [
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          },
+          {
+            "name": "templateForm",
+            "in": "query",
+            "description": "Set to `true` to execute the request using the template form data service."
+          }
+        ],
+        "requestBody": {
+          "description": "Provide either a standard QueryRequest or a TemplateFormDataQueryRequest when `templateForm=true`.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful query response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/{name}/{id}": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Fetch a single record by identifier",
+        "description": "Retrieves a single record using the supplied identifier path parameter.",
+        "operationId": "LoadModelRecordById",
+        "parameters": [
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          },
+          {
+            "name": "props",
+            "in": "query",
+            "description": "Optional properties to project in the response."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/{name}/invoke/{method}": {
+      "get": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Invoke a registered model method via GET",
+        "description": "Executes a predefined service method using query string parameters.",
+        "operationId": "InvokeModelMethod",
+        "parameters": [
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Models"
+        ],
+        "summary": "Invoke a registered model method via POST",
+        "description": "Executes a service method with a JSON payload.",
+        "operationId": "InvokeModelMethodPost",
+        "parameters": [
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "description": "Arbitrary JSON payload forwarded to the invoked method.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Void"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ping": {
+      "get": {
+        "tags": [
+          "web"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{config}/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Authenticate a user for an account",
+        "description": "Placeholder endpoint that echoes a login response. Replace with real implementation.",
+        "operationId": "Login",
+        "parameters": [
+          {
+            "name": "config",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{config}/logout": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Logout a user",
+        "description": "Placeholder logout endpoint.",
+        "operationId": "Logout",
+        "parameters": [
+          {
+            "name": "config",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-account",
+            "in": "header",
+            "description": "Tenant or configuration identifier associated with the request.",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonNode": {
+        "type": "object",
+        "properties": {
+          "options": {
+            "$ref": "#/components/schemas/JsonNodeOptions"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/JsonNode"
+          },
+          "root": {
+            "$ref": "#/components/schemas/JsonNode"
+          }
+        },
+        "additionalProperties": false
+      },
+      "JsonNodeOptions": {
+        "type": "object",
+        "properties": {
+          "propertyNameCaseInsensitive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "loginType": {
+            "$ref": "#/components/schemas/LoginType"
+          },
+          "socialProvider": {
+            "type": "string",
+            "nullable": true
+          },
+          "socialToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "rememberMe": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "token": {
+            "type": "string",
+            "nullable": true
+          },
+          "refreshToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserModel"
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginType": {
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "QueryRequest": {
+        "type": "object",
+        "properties": {
+          "props": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "filter": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonNode"
+            },
+            "nullable": true
+          },
+          "orderBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "pageNum": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserModel": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "socialLogin": {
+            "type": "boolean"
+          },
+          "socialLoginProvider": {
+            "type": "string",
+            "nullable": true
+          },
+          "socialLoginId": {
+            "type": "string",
+            "nullable": true
+          },
+          "socialLoginToken": {
+            "type": "string",
+            "nullable": true
+          },
+          "userType": {
+            "type": "string",
+            "nullable": true
+          },
+          "accountId": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "passwordHash": {
+            "type": "string",
+            "nullable": true
+          },
+          "passwordSalt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Void": {
+        "type": "object",
+        "additionalProperties": false
+      }
+    }
+  }
+}

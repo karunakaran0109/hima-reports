@@ -1,0 +1,290 @@
+[
+  {
+    "finding": 1,
+    "lens": "adversarial",
+    "issue": "A tenant-scoped endpoint points to a shared unauthenticated upstream API whose paths or query parameters can select another tenant\u2019s records.",
+    "spec_sections": "\u00a75",
+    "acceptance": "AC-01",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 2,
+    "lens": "adversarial",
+    "issue": "Trusted tenant context identifies the tenant but supplies no caller permissions for administrative endpoint registration, template publication, cancellation, or document download.",
+    "spec_sections": "\u00a75, \u00a716",
+    "acceptance": "AC-01",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 3,
+    "lens": "adversarial",
+    "issue": "Invoice calculations use decimal parameters and JSON numeric values without defined precision, scale, rounding, or division semantics.",
+    "spec_sections": "\u00a712.1",
+    "acceptance": "AC-02",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 4,
+    "lens": "adversarial",
+    "issue": "Concurrent sources write identical or overlapping context targets, such as data.invoice and data.invoice.lines.",
+    "spec_sections": "\u00a713.1",
+    "acceptance": "AC-04",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 5,
+    "lens": "adversarial",
+    "issue": "An upstream collection spans multiple REST pages, but the template and orchestration contracts specify no pagination mechanism.",
+    "spec_sections": "\u00a713.4",
+    "acceptance": "AC-05",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 6,
+    "lens": "adversarial",
+    "issue": "A template groups data without specified group keys, sorting requirements, nesting rules, aggregate scopes, or empty-group behavior.",
+    "spec_sections": "\u00a78.1",
+    "acceptance": "AC-07",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 7,
+    "lens": "adversarial",
+    "issue": "A published version references an asset or tenant default that changes after publication.",
+    "spec_sections": "\u00a76, \u00a712.2",
+    "acceptance": "AC-06",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 8,
+    "lens": "adversarial",
+    "issue": "Completed outputs reach retention expiry even though completed is also declared terminal.",
+    "spec_sections": "\u00a715, \u00a715.3",
+    "acceptance": "AC-14",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 9,
+    "lens": "adversarial",
+    "issue": "Cancellation arrives during upload, or races with the transition to completed.",
+    "spec_sections": "\u00a715.1",
+    "acceptance": "AC-12",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 10,
+    "lens": "adversarial",
+    "issue": "A synchronous render exceeds its thresholds after data acquisition or the client disconnects during processing.",
+    "spec_sections": "\u00a715",
+    "acceptance": "AC-10",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 11,
+    "lens": "adversarial",
+    "issue": "A template contains multiple detail collections, nested tables, or mixed headers and data, but XLSX conversion has only broad band-mapping guidance.",
+    "spec_sections": "\u00a714.1",
+    "acceptance": "AC-09",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 12,
+    "lens": "adversarial",
+    "issue": "A small valid input expands into a large parsed JSON tree, repeated layout structure, or decoded image set before byte, row, or output limits are reached.",
+    "spec_sections": "\u00a719, \u00a720",
+    "acceptance": "AC-16",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 13,
+    "lens": "adversarial",
+    "issue": "Required source fields are missing, null, mistyped, or selected as an unexpected collection/object shape.",
+    "spec_sections": "\u00a712.1, \u00a713.1",
+    "acceptance": "AC-05",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 14,
+    "lens": "edge-case-hunter",
+    "issue": "A parameter is omitted, explicitly null, unknown, or outside its numeric range.",
+    "spec_sections": "\u00a77.1",
+    "acceptance": "AC-03",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 15,
+    "lens": "edge-case-hunter",
+    "issue": "Financial totals require decimal arithmetic, rounding, empty aggregates, or division by zero.",
+    "spec_sections": "\u00a712.1",
+    "acceptance": "AC-02",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 16,
+    "lens": "edge-case-hunter",
+    "issue": "A published template's referenced asset or reusable fragment changes or disappears.",
+    "spec_sections": "\u00a76",
+    "acceptance": "AC-06",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 17,
+    "lens": "edge-case-hunter",
+    "issue": "Concurrent sources write the same target or overlapping parent and child targets.",
+    "spec_sections": "\u00a713.1",
+    "acceptance": "AC-04",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 18,
+    "lens": "edge-case-hunter",
+    "issue": "A same-host redirect changes port, scheme, path, or HTTP method.",
+    "spec_sections": "\u00a713 step 8",
+    "acceptance": "AC-15",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 19,
+    "lens": "edge-case-hunter",
+    "issue": "An upstream returns paginated JSON containing only the first portion of report data.",
+    "spec_sections": "\u00a713.4",
+    "acceptance": "AC-05",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 20,
+    "lens": "edge-case-hunter",
+    "issue": "A source fails after sibling sources succeed while downstream dependencies remain blocked.",
+    "spec_sections": "\u00a713.1",
+    "acceptance": "AC-04",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 21,
+    "lens": "edge-case-hunter",
+    "issue": "Repeated headers consume available page height or pagination constraints cannot jointly be satisfied.",
+    "spec_sections": "\u00a714",
+    "acceptance": "AC-08",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 22,
+    "lens": "edge-case-hunter",
+    "issue": "The selected collection is empty, null, missing, or not a collection.",
+    "spec_sections": "\u00a714.1",
+    "acceptance": "AC-05",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 23,
+    "lens": "edge-case-hunter",
+    "issue": "Configured report limits permit workbook content exceeding worksheet, column, or cell capacity.",
+    "spec_sections": "\u00a714.1",
+    "acceptance": "AC-09",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 24,
+    "lens": "edge-case-hunter",
+    "issue": "A synchronous report exceeds routing thresholds only after fetching or rendering begins.",
+    "spec_sections": "\u00a715",
+    "acceptance": "AC-10",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 25,
+    "lens": "edge-case-hunter",
+    "issue": "A completed output reaches its expiry time.",
+    "spec_sections": "\u00a715",
+    "acceptance": "AC-14",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 26,
+    "lens": "edge-case-hunter",
+    "issue": "Cancellation arrives during upload, or a worker dies after accepting cancellation.",
+    "spec_sections": "\u00a715.1, \u00a715.3",
+    "acceptance": "AC-12",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 27,
+    "lens": "edge-case-hunter",
+    "issue": "A worker dies during upload or after object upload but before database completion.",
+    "spec_sections": "\u00a715.3",
+    "acceptance": "AC-11",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 28,
+    "lens": "edge-case-hunter",
+    "issue": "An idempotency key is reused after output expiry or execution metadata deletion.",
+    "spec_sections": "\u00a715.2",
+    "acceptance": "AC-13",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 29,
+    "lens": "edge-case-hunter",
+    "issue": "Output retention expires while physical cleanup is delayed.",
+    "spec_sections": "\u00a715.3",
+    "acceptance": "AC-14",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 30,
+    "lens": "edge-case-hunter",
+    "issue": "A declared XLSX formula references external resources or incorporates untrusted source strings.",
+    "spec_sections": "\u00a73.3, \u00a714.1, \u00a719",
+    "acceptance": "AC-09",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 31,
+    "lens": "structure",
+    "issue": "\u00a724 Review items \u2014 209 words",
+    "spec_sections": "Opening navigation, \u00a724",
+    "acceptance": "Editorial",
+    "disposition": "Adapted: navigation retained instead of renumbering"
+  },
+  {
+    "finding": 32,
+    "lens": "structure",
+    "issue": "\u00a723 Acceptance criteria \u2014 210 words",
+    "spec_sections": "Opening navigation, \u00a723",
+    "acceptance": "Editorial",
+    "disposition": "Adapted: navigation retained instead of renumbering"
+  },
+  {
+    "finding": 33,
+    "lens": "structure",
+    "issue": "\u00a716 Public API outline \u2014 101 words; especially \u201cClient authentication is outside the MVP\u2026\u201d",
+    "spec_sections": "\u00a75, \u00a716",
+    "acceptance": "AC-01",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 34,
+    "lens": "structure",
+    "issue": "\u00a73.2 Should have \u2014 63 words; related details in \u00a7\u00a74.1, 13.2, 15, and 21",
+    "spec_sections": "\u00a73.2, \u00a74.1, \u00a713.2, \u00a715, \u00a721, \u00a722",
+    "acceptance": "AC-17",
+    "disposition": "Addressed in draft"
+  },
+  {
+    "finding": 35,
+    "lens": "structure",
+    "issue": "\u00a7\u00a77\u201314 \u2014 template model, layout, elements, HTML, fonts, expressions, sources, and rendering; 1,321 words including subsections",
+    "spec_sections": "Opening section-family guide",
+    "acceptance": "Editorial",
+    "disposition": "Adapted: navigation retained instead of renumbering"
+  },
+  {
+    "finding": 36,
+    "lens": "structure",
+    "issue": "\u00a74 Architecture and subsections \u2014 200 words; JSON examples in \u00a7\u00a77, 7.2, and 13",
+    "spec_sections": "\u00a74, \u00a77, \u00a77.2, \u00a713",
+    "acceptance": "Editorial",
+    "disposition": "Preserved"
+  }
+]
